@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rdweb - Ingreso</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 1000px;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            width: auto;
+            padding: 10px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+            transition: background-color 0.2s;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .menu {
+            display: none;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        .menu h3 {
+            margin-top: 0;
+        }
+        .menu ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        .menu li {
+            margin: 10px 0;
+        }
+        .menu a {
+            text-decoration: none;
+            color: #007bff;
+            padding: 8px 12px;
+            border-radius: 4px;
+            display: block;
+            width: fit-content;
+        }
+        .menu a:hover {
+            background-color: #f0f0f0;
+        }
+        .message {
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .spreadsheet-view {
+            display: none;
+            margin-top: 20px;
+        }
+        .spreadsheet-view h3 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        .currency-input {
+            width: 100px;
+            padding: 6px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            text-align: right;
+            background-color: #f8f9fa;
+            transition: all 0.2s;
+            font-family: monospace;
+        }
+        .currency-input:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 2px rgba(0,123,255,0.25);
+            background-color: white;
+            transform: scale(1.02);
+        }
+        .total-row {
+            background-color: #e9ecef;
+            font-weight: bold;
+        }
+        .btn-back {
+            background-color: #6c757d !important;
+        }
+        .btn-back:hover {
+            background-color: #5a6268 !important;
+        }
+        .btn-primary {
+            background-color: #007bff !important;
+        }
+        .btn-primary:hover {
+            background-color: #0056b3 !important;
+        }
+        .btn-secondary {
+            background-color: #28a745 !important;
+        }
+        .btn-secondary:hover {
+            background-color: #218838 !important;
+        }
+        .btn-success {
+            background-color: #28a745 !important;
+        }
+        .btn-success:hover {
+            background-color: #218838 !important;
+        }
+        .btn-warning {
+            background-color: #ffc107 !important;
+            color: #212529 !important;
+        }
+        .btn-warning:hover {
+            background-color: #e0a800 !important;
+        }
+        .button-group {
+            margin: 20px 0;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .input-hint {
+            font-size: 0.85em;
+            color: #6c757d;
+            font-style: italic;
+            margin-top: -5px;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .input-help {
+            font-size: 0.8em;
+            color: #6c757d;
+            font-style: italic;
+            margin-top: 2px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="login-form">
+            <h2>Iniciar Sesión</h2>
+            <div id="message"></div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Usuario:</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Contraseña:</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" class="btn-primary">Ingresar</button>
+            </form>
+        </div>
+
+        <div id="menu" class="menu">
+            <h2>Menú Principal</h2>
+            <ul>
+                <li><a href="#" id="mes-actual-link">Mes Actual</a></li>
+                <li><a href="#" id="historial-meses-link">Historial de Meses</a></li>
+            </ul>
+            <button id="logoutBtn" class="btn-back">Cerrar Sesión</button>
+        </div>
+
+        <div id="spreadsheet-view" class="spreadsheet-view">
+            <h3>Mes Actual - Registro de Arreglos</h3>
+            <p class="input-hint">Ingrese los datos diarios. Al completar el campo de ganancia, se agregará automáticamente el día siguiente.</p>
+            <p class="input-help">Use formato numérico (ej: 50000 o 50.000). Los símbolos de moneda se agregarán automáticamente.</p>
+            <div class="button-group">
+                <button id="backToMenuBtn" class="btn-back">← Volver al Menú</button>
+                <button id="salirBtn" class="btn-warning">Salir</button>
+                <button id="terminarMesBtn" class="btn-success">Terminar Mes</button>
+            </div>
+            <table id="arreglosTable">
+                <thead>
+                    <tr>
+                        <th>Concepto (Día)</th>
+                        <th>Arreglos</th>
+                        <th>Repuestos</th>
+                        <th>Bicis</th>
+                        <th>Neto Bicis</th>
+                        <th>Ganancia</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- Rows will be generated dynamically -->
+                </tbody>
+                <tfoot>
+                    <tr class="total-row">
+                        <td>TOTAL</td>
+                        <td id="total-arreglos">0</td>
+                        <td id="total-repuestos">0</td>
+                        <td id="total-bicis">0</td>
+                        <td id="total-neto-bicis">0</td>
+                        <td id="total-ganancia">0</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Utility function to format number as currency
+        function formatCurrency(num) {
+            return '$' + parseFloat(num, 10).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        }
+
+        // Utility function to parse currency string to number
+        function parseCurrency(str) {
+            if (!str) return 0;
+            // Remove all non-digit characters except minus and decimal point
+            const cleaned = String(str).replace(/[^\d.-]/g, '');
+            return parseFloat(cleaned) || 0;
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const messageDiv = document.getElementById('message');
+
+            // Simple validation (in a real app, this would be done on the server)
+            if (username === 'admin' && password === '1234') {
+                messageDiv.className = 'message success';
+                messageDiv.textContent = '¡Inicio de sesión exitoso!';
+
+                // Hide login form, show menu
+                document.getElementById('login-form').style.display = 'none';
+                document.getElementById('menu').style.display = 'block';
+
+                // Clear form
+                this.reset();
+            } else {
+                messageDiv.className = 'message error';
+                messageDiv.textContent = 'Usuario o contraseña incorrectos';
+            }
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            document.getElementById('login-form').style.display = 'block';
+            document.getElementById('menu').style.display = 'none';
+            document.getElementById('spreadsheet-view').style.display = 'none';
+            document.getElementById('message').textContent = '';
+            document.getElementById('loginForm').reset();
+        });
+
+        // Navigate to Mes Actual spreadsheet
+        document.getElementById('mes-actual-link').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('menu').style.display = 'none';
+            document.getElementById('spreadsheet-view').style.display = 'block';
+            // Generate the date rows when showing the view
+            initializeSpreadsheet();
+        });
+
+        // Navigate to Historial de Meses (placeholder)
+        document.getElementById('historial-meses-link').addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('Historial de Meses - Funcionalidad en desarrollo');
+        });
+
+        // Back to menu from spreadsheet
+        document.getElementById('backToMenuBtn').addEventListener('click', function() {
+            document.getElementById('spreadsheet-view').style.display = 'none';
+            document.getElementById('menu').style.display = 'block';
+        });
+
+        // Salir button (same as logout for now)
+        document.getElementById('salirBtn').addEventListener('click', function() {
+            document.getElementById('logoutBtn').click();
+        });
+
+        // Terminar Mes button
+        document.getElementById('terminarMesBtn').addEventListener('click', function() {
+            if (confirm('¿Está seguro de que desea terminar el mes? Esto finalizará el registro actual.')) {
+                alert('Mes terminado. Los datos han sido guardados.');// In a real app, this would save data to a database
+                document.getElementById('spreadsheet-view').style.display = 'none';
+                document.getElementById('menu').style.display = 'block';
+            }
+        });
+
+        // Auto-calculate totals when inputs change
+        document.getElementById('arreglosTable').addEventListener('input', function(e) {
+            if (e.target.classList.contains('arreglos-input') ||
+                e.target.classList.contains('repuestos-input') ||
+                e.target.classList.contains('bicis-input') ||
+                e.target.classList.contains('neto-bicis-input') ||
+                e.target.classList.contains('ganancia-input')) {
+
+                calculateTotals();
+                checkAndAddNextDay(e.target);
+            }
+        });
+
+        // Also listen for Enter key in ganancia fields to add next day immediately
+        document.getElementById('arreglosTable').addEventListener('keydown', function(e) {
+            if (e.target.classList.contains('ganancia-input') && e.key === 'Enter') {
+                e.preventDefault(); // Prevent form submission if any
+                addNextDayRow();
+                // Focus on the first input of the new row
+                setTimeout(() => {
+                    const tbody = document.getElementById('tableBody');
+                    const newRow = tbody.querySelector('tr:last-child');
+                    if (newRow) {
+                        newRow.querySelector('.arreglos-input').focus();
+                    }
+                }, 100);
+            }
+        });
+
+        function calculateTotals() {
+            const table = document.getElementById('arreglosTable');
+            const rows = table.querySelectorAll('tbody tr');
+
+            let totalArreglos = 0;
+            let totalRepuestos = 0;
+            let totalBicis = 0;
+            let totalNetoBicis = 0;
+            let totalGanancia = 0;
+
+            rows.forEach(row => {
+                const arreglosInput = row.querySelector('.arreglos-input');
+                const repuestosInput = row.querySelector('.repuestos-input');
+                const bicisInput = row.querySelector('.bicis-input');
+                const netoBicisInput = row.querySelector('.neto-bicis-input');
+                const gananciaInput = row.querySelector('.ganancia-input');
+
+                const arreglos = parseCurrency(arreglosInput.value);
+                const repuestos = parseCurrency(repuestosInput.value);
+                const bisis = parseCurrency(bicisInput.value);
+                const netoBicis = parseCurrency(netoBicisInput.value);
+                const ganancia = parseCurrency(gananciaInput.value);
+
+                totalArreglos += arreglos;
+                totalRepuestos += repuestos;
+                totalBicis += bisis;
+                totalNetoBicis += netoBicis;
+                totalGanancia += ganancia;
+            });
+
+            document.getElementById('total-arreglos').textContent = formatCurrency(totalArreglos);
+            document.getElementById('total-repuestos').textContent = formatCurrency(totalRepuestos);
+            document.getElementById('total-bicis').textContent = formatCurrency(totalBicis);
+            document.getElementById('total-neto-bicis').textContent = formatCurrency(totalNetoBicis);
+            document.getElementById('total-ganancia').textContent = formatCurrency(totalGanancia);
+        }
+
+        function checkAndAddNextDay(changedInput) {
+            // Only trigger when ganancia input is modified
+            if (!changedInput.classList.contains('ganancia-input')) {
+                return;
+            }
+
+            const row = changedInput.closest('tr');
+            const tbody = document.getElementById('tableBody');
+            const rows = Array.from(tbody.querySelectorAll('tr'));
+            const rowIndex = rows.indexOf(row);
+
+            // Check if this is the last row and if ganancia has any value
+            if (rowIndex === rows.length - 1) {
+                const gananciaInput = row.querySelector('.ganancia-input');
+                // If ganancia has any value (not empty), consider the day completed and add next day
+                if (gananciaInput && gananciaInput.value.trim() !== '') {
+                    // Add a small delay to prevent rapid firing
+                    setTimeout(() => {
+                        addNextDayRow();
+                    }, 300);
+                }
+            }
+        }
+
+        function addNextDayRow() {
+            const tbody = document.getElementById('tableBody');
+            const lastRow = tbody.querySelector('tr:last-child');
+
+            if (!lastRow) return;
+
+            // Extract the day from the last row
+            const lastDayCell = lastRow.querySelector('td:first-child');
+            const lastDay = parseInt(lastDayCell.textContent);
+
+            // Calculate next day
+            const nextDay = lastDay + 1;
+
+            // Check if we've exceeded day 25 or if it's a Sunday
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = now.getMonth();
+            const nextDate = new Date(year, month, nextDay);
+            const dayOfWeek = nextDate.getDay(); // 0 = Sunday, 1 = Monday, etc.
+
+            // Stop if day > 25 or if it's Sunday
+            if (nextDay > 25 || dayOfWeek === 0) {
+                // Show a subtle indication that we've reached the end
+                showEndOfMonthNotice();
+                return; // Don't add more rows
+            }
+
+            // Create new row
+            const tr = document.createElement('tr');
+
+            // Day cell
+            const dayTd = document.createElement('td');
+            dayTd.textContent = nextDay;
+            tr.appendChild(dayTd);
+
+            // Arreglos input
+            const arreglosTd = document.createElement('td');
+            const arreglosInput = document.createElement('input');
+            arreglosInput.type = 'text';
+            arreglosInput.className = 'arreglos-input currency-input';
+            arreglosInput.value = '';
+            arreglosTd.appendChild(arreglosInput);
+            tr.appendChild(arreglosTd);
+
+            // Repuestos input
+            const repuestosTd = document.createElement('td');
+            const repuestosInput = document.createElement('input');
+            repuestosInput.type = 'text';
+            repuestosInput.className = 'repuestos-input currency-input';
+            repuestosInput.value = '';
+            repuestosTd.appendChild(repuestosInput);
+            tr.appendChild(repuestosTd);
+
+            // Bicis input
+            const bicisTd = document.createElement('td');
+            const bisisInput = document.createElement('input');
+            bisisInput.type = 'text';
+            bisisInput.className = 'bicis-input currency-input';
+            bisisInput.value = '';
+            bisisTd.appendChild(bisisInput);
+            tr.appendChild(bisisTd);
+
+            // Neto Bicis input
+            const netoBicisTd = document.createElement('td');
+            const netoBicisInput = document.createElement('input');
+            netoBicisInput.type = 'text';
+            netoBicisInput.className = 'neto-bicis-input currency-input';
+            netoBicisInput.value = '';
+            netoBicisTd.appendChild(netoBicisInput);
+            tr.appendChild(netoBicisTd);
+
+            // Ganancia input
+            const gananciaTd = document.createElement('td');
+            const gananciaInput = document.createElement('input');
+            gananciaInput.type = 'text';
+            gananciaInput.className = 'ganancia-input currency-input';
+            gananciaInput.value = '';
+            gananciaTd.appendChild(gananciaInput);
+            tr.appendChild(gananciaTd);
+
+            tbody.appendChild(tr);
+
+            // Focus on the first input of the new row for better UX
+            setTimeout(() => {
+                arreglosInput.focus();
+            }, 100);
+        }
+
+        function showEndOfMonthNotice() {
+            // Create a temporary notice
+            const notice = document.createElement('div');
+            notice.style.position = 'fixed';
+            notice.style.bottom = '20px';
+            notice.style.left = '50%';
+            notice.style.transform = 'translateX(-50%)';
+            notice.style.backgroundColor = '#28a745';
+            notice.style.color = 'white';
+            notice.style.padding = '10px 20px';
+            notice.style.borderRadius = '4px';
+            notice.style.zIndex = '1000';
+            notice.textContent = 'Has alcanzado el límite de 25 días (excluyendo domingos)';
+
+            document.body.appendChild(notice);
+
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notice.remove();
+            }, 3000);
+        }
+
+        function initializeSpreadsheet() {
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = ''; // Clear existing rows
+
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = now.getMonth(); // 0-11
+
+            // Get number of days in current month
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+            // Generate rows for days 1-25, excluding Sundays
+            for (let day = 1; day <= 25; day++) {
+                // Stop if day exceeds days in month
+                if (day > daysInMonth) break;
+
+                const currentDate = new Date(year, month, day);
+                const dayOfWeek = currentDate.getDay(); // 0 = Sunday, 1 = Monday, etc.
+
+                // Skip Sundays (dayOfWeek === 0)
+                if (dayOfWeek === 0) continue;
+
+                // Create table row
+                const tr = document.createElement('tr');
+
+                // Day cell
+                const dayTd = document.createElement('td');
+                dayTd.textContent = day;
+                tr.appendChild(dayTd);
+
+                // Arreglos input
+                const arreglosTd = document.createElement('td');
+                const arreglosInput = document.createElement('input');
+                arreglosInput.type = 'text';
+                arreglosInput.className = 'arreglos-input currency-input';
+                arreglosInput.value = '';
+                arreglosTd.appendChild(arreglosInput);
+                tr.appendChild(arreglosTd);
+
+                // Repuestos input
+                const repuestosTd = document.createElement('td');
+                const repuestosInput = document.createElement('input');
+                repuestosInput.type = 'text';
+                repuestosInput.className = 'repuestos-input currency-input';
+                repuestosInput.value = '';
+                repuestosTd.appendChild(repuestosInput);
+                tr.appendChild(repuestosTd);
+
+                // Bicis input
+                const bicisTd = document.createElement('td');
+                const bisisInput = document.createElement('input');
+                bisisInput.type = 'text';
+                bisisInput.className = 'bicis-input currency-input';
+                bisisInput.value = '';
+                bisisTd.appendChild(bisisInput);
+                tr.appendChild(bisisTd);
+
+                // Neto Bicis input
+                const netoBicisTd = document.createElement('td');
+                const netoBicisInput = document.createElement('input');
+                netoBicisInput.type = 'text';
+                netoBicisInput.className = 'neto-bicis-input currency-input';
+                netoBicisInput.value = '';
+                netoBicisTd.appendChild(netoBicisInput);
+                tr.appendChild(netoBicisTd);
+
+                // Ganancia input
+                const gananciaTd = document.createElement('td');
+                const gananciaInput = document.createElement('input');
+                gananciaInput.type = 'text';
+                gananciaInput.className = 'ganancia-input currency-input';
+                gananciaInput.value = '';
+                gananciaTd.appendChild(gananciaInput);
+                tr.appendChild(gananciaTd);
+
+                tbody.appendChild(tr);
+            }
+
+            // Calculate initial totals (should be 0)
+            calculateTotals();
+
+            // Focus on first input of first row
+            const firstInput = tbody.querySelector('tr:first-child .arreglos-input');
+            if (firstInput) {
+                firstInput.focus();
+            }
+        }
+
+        // Initialize totals on load
+        document.addEventListener('DOMContentLoaded', calculateTotals);
+    </script>
+</body>
+</html>
